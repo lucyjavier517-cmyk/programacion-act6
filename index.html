@@ -1,0 +1,308 @@
+ <!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Actividad 6 - Registro de Usuario</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        color: #1f2937;
+      }
+
+      .container {
+        max-width: 640px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 28px 32px;
+        border-radius: 14px;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.65rem;
+        color: #111827;
+      }
+
+      .subtitle {
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+        color: #6b7280;
+      }
+
+      .campo {
+        margin-bottom: 18px;
+      }
+
+      label.titulo-campo {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #111827;
+      }
+
+      input[type="text"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background-color: #f9fafb;
+        color: #111827;
+        transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+      }
+
+      input[type="text"]:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        background-color: #ffffff;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      }
+
+      fieldset {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 0 0 18px;
+        background-color: #f8fafc;
+      }
+
+      legend {
+        font-weight: 600;
+        padding: 0 6px;
+        color: #111827;
+      }
+
+      .opciones-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .opcion-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.92rem;
+        cursor: pointer;
+        color: #334155;
+      }
+
+      .opcion-item input {
+        cursor: pointer;
+        accent-color: #2563eb;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 95px;
+      }
+
+      button[type="submit"] {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: #2563eb;
+        border: none;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.1s;
+      }
+
+      button[type="submit"]:hover {
+        background-color: #1d4ed8;
+      }
+
+      button[type="submit"]:active {
+        transform: scale(0.99);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Formulario de Registro</h1>
+      <p class="subtitle">Completa tus datos y envía para ver el objeto en la consola.</p>
+
+      <form id="form" class="form">
+        <!-- 1. Nombre -->
+        <div class="campo">
+          <label class="titulo-campo" for="nombre">Nombre:</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ingrese su nombre"
+            required
+          />
+        </div>
+
+        <!-- 2. Apellido -->
+        <div class="campo">
+          <label class="titulo-campo" for="apellido">Apellido:</label>
+          <input
+            type="text"
+            id="apellido"
+            name="apellido"
+            placeholder="Ingrese su apellido"
+            required
+          />
+        </div>
+
+        <!-- 3. Cédula -->
+        <div class="campo">
+          <label class="titulo-campo" for="cedula">Cédula:</label>
+          <input
+            type="text"
+            id="cedula"
+            name="cedula"
+            placeholder="Ingrese su cédula"
+            required
+          />
+        </div>
+
+        <!-- 4. Nacionalidad (select) -->
+        <div class="campo">
+          <label class="titulo-campo" for="nacionalidad">Nacionalidad:</label>
+          <select id="nacionalidad" name="nacionalidad">
+            <option value="Dominicana">Dominicana</option>
+            <option value="Estadounidense">Estadounidense</option>
+            <option value="Mexicana">Mexicana</option>
+            <option value="Colombiana">Colombiana</option>
+            <option value="Española">Española</option>
+            <option value="Otra">Otra</option>
+          </select>
+        </div>
+
+        <!-- 5. Género (radio buttons: Femenino, Masculino y Otros) -->
+        <fieldset>
+          <legend>Género:</legend>
+          <div class="opciones-grid">
+            <label class="opcion-item">
+              <input type="radio" name="genero" value="Femenino" checked />
+              Femenino
+            </label>
+            <label class="opcion-item">
+              <input type="radio" name="genero" value="Masculino" />
+              Masculino
+            </label>
+            <label class="opcion-item">
+              <input type="radio" name="genero" value="Otros" />
+              Otros
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 6. Lenguajes de programación (checkboxes) -->
+        <fieldset>
+          <legend>Lenguajes de programación:</legend>
+          <div class="opciones-grid">
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="JavaScript" />
+              JavaScript
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="TypeScript" />
+              TypeScript
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="Python" />
+              Python
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="Java" />
+              Java
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="C#" />
+              C#
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="C++" />
+              C++
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="C" />
+              C
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="PHP" />
+              PHP
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="Go" />
+              Go
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="Rust" />
+              Rust
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="Ruby" />
+              Ruby
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="Swift" />
+              Swift
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="Kotlin" />
+              Kotlin
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="Dart" />
+              Dart
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="SQL" />
+              SQL
+            </label>
+            <label class="opcion-item">
+              <input type="checkbox" name="lenguajes" value="Delphi" />
+              Delphi
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 7. Extra de registro: Color favorito -->
+        <div class="campo">
+          <label class="titulo-campo" for="colorFavorito">¿Cuál es tu color favorito?</label>
+          <input
+            type="text"
+            id="colorFavorito"
+            name="colorFavorito"
+            placeholder="Ej. Azul, Lila, Negro, Verde..."
+          />
+        </div>
+
+        <!-- 8. Comentario (textarea) -->
+        <div class="campo">
+          <label class="titulo-campo" for="comentario">Comentario:</label>
+          <textarea
+            id="comentario"
+            name="comentario"
+            placeholder="Escribe tu comentario aquí..."
+          ></textarea>
+        </div>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
